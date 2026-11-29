@@ -337,8 +337,7 @@ Interpolation { "%(" expression ")"}
   @precedence { ".", Number }
 
   Number {
-    (std.digit (std.digit)* ("." (std.digit)*)? | "." std.digit (std.digit)*)
-      (("e" | "E") ("+" | "-")? (std.digit)+)? |
+    std.digit+ ("." std.digit+)? (("e" | "E") ("+" | "-")? std.digit+)? |
     "0x" (std.digit | $[a-fA-F])+
     // "0b" $[01_]+ |
     // "0o" $[0-7_]+
