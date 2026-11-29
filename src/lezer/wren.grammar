@@ -1,5 +1,6 @@
 @precedence {
   highest @left,
+  returnValue @right,
   methodEqual @left,
   union @left,
   else @right,
@@ -37,7 +38,7 @@ statement[@isGroup=Statement] {
   ForStatement { !forLoop kw<"for"> (ForInSpec ) statement } |
   WhileStatement { kw<"while"> ParenthesizedExpression statement } |
   IfStatement { kw<"if"> ParenthesizedExpression statement (!else kw<"else"> statement)? } |
-  ReturnStatement { kw<"return"> } |
+  ReturnStatement { kw<"return"> (!returnValue expression)? } |
   BreakStatement { kw<"break"> } |
   ContinueStatement { kw<"continue"> } |
   Block |
