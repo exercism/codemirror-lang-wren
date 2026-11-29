@@ -56,12 +56,12 @@ ImportDeclaration {
 }
 
 ImportName {
-  VariableDefinition (ckw<"as"> VariableDefinition)?
+  VariableDefinition (kw<"as"> VariableDefinition)?
 }
 
 forXSpec<op> {
   "("
-  VariableName
+  VariableDefinition
   !loop op expression
   ")"
 }
@@ -118,7 +118,7 @@ BlockMaybeArgs {
 }
 
 BlockArgs {
-  "|" commaSep<VariableName> "|"
+  "|" commaSep<VariableDefinition> "|"
 }
 
 expression[@isGroup=Expression] {
