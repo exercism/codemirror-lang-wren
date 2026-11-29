@@ -24,6 +24,14 @@ There is a very rough developer tool in `devtool` that can be used for testing.
 npm run build-devtool
 ```
 
+The parser tests are in `test/cases`, and the completion tests are in
+`test/test-completion.js`. After changing the grammar, run
+`npm run build-grammar` before the tests.
+
+```
+npm test
+```
+
 
 
 ### API Reference
@@ -31,7 +39,8 @@ npm run build-devtool
 <dt id="user-content-wren">
   <code>wren() → <a href="https://codemirror.net/6/docs/ref#language.LanguageSupport">LanguageSupport</a></code></dt>
 
-<dd><p>Wren support. Includes snippet completion.</p>
+<dd><p>Wren support. Includes completion of snippets, keywords, core classes,
+the names in scope at the cursor, and methods after a dot.</p>
 </dd>
 
 <dt id="user-content-wrenlanguage">
@@ -54,4 +63,25 @@ highlighting and indentation information.</p>
 
 <dd><p>A collection of simple Wren-related
 <a href="https://codemirror.net/6/docs/ref/#autocomplete.snippet">snippets</a>.</p>
+</dd>
+
+<dt id="user-content-localcompletionsource">
+  <code>localCompletionSource: <a href="https://codemirror.net/6/docs/ref#autocomplete.CompletionSource">CompletionSource</a></code></dt>
+
+<dd><p>Completes the variables, parameters, classes, methods and fields
+that are in scope at the cursor.</p>
+</dd>
+
+<dt id="user-content-membercompletionsource">
+  <code>memberCompletionSource: <a href="https://codemirror.net/6/docs/ref#autocomplete.CompletionSource">CompletionSource</a></code></dt>
+
+<dd><p>Completes methods after a dot. After a class name, it offers the
+class's static methods and constructors. After any other value, it offers
+the instance methods of the core classes and of the classes in the file.</p>
+</dd>
+
+<dt id="user-content-globalcompletionsource">
+  <code>globalCompletionSource: <a href="https://codemirror.net/6/docs/ref#autocomplete.CompletionSource">CompletionSource</a></code></dt>
+
+<dd><p>Completes snippets, keywords and the core classes.</p>
 </dd>

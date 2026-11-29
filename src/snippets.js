@@ -32,4 +32,34 @@ export const snippets = [
     detail: "as",
     type: "keyword"
   }),
+  snip("if (${condition}) {\n\t${}\n}", {
+    label: "if",
+    detail: "block",
+    type: "keyword"
+  }),
+  snip("if (${condition}) {\n\t${}\n} else {\n\t${}\n}", {
+    label: "if",
+    detail: "/ else block",
+    type: "keyword"
+  }),
+  snip("while (${condition}) {\n\t${}\n}", {
+    label: "while",
+    detail: "loop",
+    type: "keyword"
+  }),
+  snip("${name}(${params}) {\n\t${}\n}", {
+    label: "method",
+    detail: "definition",
+    type: "keyword"
+  }),
+  snip("static ${name}(${params}) {\n\t${}\n}", {
+    label: "static",
+    detail: "method definition",
+    type: "keyword"
+  }),
+  snip("construct new(${params}) {\n\t${}\n}", {
+    label: "construct",
+    detail: "constructor",
+    type: "keyword"
+  }),
 ]

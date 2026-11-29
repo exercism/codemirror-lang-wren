@@ -1,0 +1,34 @@
+# Return with a map literal
+
+return {"a": 1}
+
+==>
+
+Script(ReturnStatement(return,ObjectExpression("{",Property(String,":",Number),"}")))
+
+# Bare return at the end of a block
+
+if (done) {
+  return
+}
+
+==>
+
+Script(IfStatement(if,ParenthesizedExpression("(",VariableName,")"),Block("{",ReturnStatement(return),"}")))
+
+# Import with an alias
+
+import "./byte" for Byte as B
+
+==>
+
+Script(ImportDeclaration(import,String,for,ImportName(VariableDefinition,as,VariableDefinition)))
+
+# Block parameters
+
+list.map {|e| e * 2 }
+
+==>
+
+Script(ExpressionStatement(CallExpression(MemberExpression(VariableName,".",PropertyName),
+  BlockMaybeArgs("{",BlockArgs("|",VariableDefinition,"|"),ExpressionStatement(BinaryExpression(VariableName,ArithOp,Number)),"}"))))

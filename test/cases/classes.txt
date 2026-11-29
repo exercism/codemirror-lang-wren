@@ -1,0 +1,32 @@
+# Subscript operator methods
+
+class L {
+  [i] { _l[i] }
+  [i]=(v) { _l[i] = v }
+}
+
+==>
+
+Script(ClassDeclaration(class,ClassName,ClassBody("{",
+  MethodDeclaration(ClassMethodName("[",VariableDefinition,"]"),
+    Block("{",ExpressionStatement(MemberExpression(VariableName,"[",VariableName,"]")),"}")),
+  MethodDeclaration(ClassMethodName("[",VariableDefinition,"]",Equals),ParamList("(",VariableDefinition,")"),
+    Block("{",ExpressionStatement(AssignmentExpression(MemberExpression(VariableName,"[",VariableName,"]"),Equals,VariableName)),"}")),
+  "}")))
+
+# Constructor, getter and static method
+
+class TwoFer is Object {
+  construct new(name) { _name = name }
+  name { _name }
+  static twoFer() { "One for you" }
+}
+
+==>
+
+Script(ClassDeclaration(class,ClassName,is,ClassName,ClassBody("{",
+  MethodDeclaration(construct,ClassMethodName,ParamList("(",VariableDefinition,")"),
+    Block("{",ExpressionStatement(AssignmentExpression(VariableName,Equals,VariableName)),"}")),
+  MethodDeclaration(ClassMethodName,Block("{",ExpressionStatement(VariableName),"}")),
+  MethodDeclaration(static,ClassMethodName,ParamList("(",")"),Block("{",ExpressionStatement(String),"}")),
+  "}")))

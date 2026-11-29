@@ -1,0 +1,25 @@
+# Range of integers
+
+for (i in 0..2) System.print(i)
+
+==>
+
+Script(ForStatement(for,ForInSpec("(",VariableDefinition,in,BinaryExpression(Number,RangeOp,Number),")"),
+  ExpressionStatement(CallExpression(MemberExpression(VariableName,".",PropertyName),ArgList("(",VariableName,")")))))
+
+# Method call on a number literal
+
+var x = 4.pow(2)
+
+==>
+
+Script(VariableDeclaration(var,VariableDefinition,Equals,
+  CallExpression(MemberExpression(Number,".",PropertyName),ArgList("(",Number,")"))))
+
+# Decimals and exponents
+
+var n = 1.5e3
+
+==>
+
+Script(VariableDeclaration(var,VariableDefinition,Equals,Number))
