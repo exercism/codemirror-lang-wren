@@ -6,7 +6,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/exercism/codemirror-lang-wren"
+    "url": "git+https://github.com/exercism/codemirror-lang-wren.git"
   },
   "imports": {
     "#parser": "./src/lezer/parser.js"
