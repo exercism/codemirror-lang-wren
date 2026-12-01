@@ -3,8 +3,7 @@ import {LRLanguage, LanguageSupport,
         delimitedIndent, continuedIndent, indentNodeProp,
         foldNodeProp, foldInside} from "@codemirror/language"
 import {styleTags, tags as t} from "@lezer/highlight"
-import {completeFromList, ifNotIn} from "@codemirror/autocomplete"
-import {snippets} from "./snippets"
+import {localCompletionSource, memberCompletionSource, globalCompletionSource} from "./complete.js"
 
 export const lezerParser = parser;
 
@@ -75,10 +74,11 @@ export const wrenLanguage = LRLanguage.define({
 })
 
 
-/// Wren support. Includes snippets.
+/// Wren support. Includes completion of snippets, keywords, core
+/// classes, names in scope and methods after a dot.
 export function wren(config = {}) {
   let lang = wrenLanguage
-  return new LanguageSupport(lang, wrenLanguage.data.of({
-    autocomplete: ifNotIn(["LineComment", "BlockComment", "String"], completeFromList(snippets))
-  }))
+  return new LanguageSupport(lang, [
+    globalCompletionSource, localCompletionSource, memberCompletionSource
+  ].map(autocomplete => wrenLanguage.data.of({autocomplete})))
 }
