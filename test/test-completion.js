@@ -112,3 +112,9 @@ describe("global completion", () => {
     assert.strictEqual(labels(globalCompletionSource, "// wh<>"), null)
   })
 })
+
+describe("language", () => {
+  it("is named wren", () => {
+    assert.equal(wrenLanguage.name, "wren")
+  })
+})
