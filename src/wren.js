@@ -8,6 +8,7 @@ import {localCompletionSource, memberCompletionSource, globalCompletionSource} f
 export const lezerParser = parser;
 
 export const wrenLanguage = LRLanguage.define({
+  name: "wren",
   parser: parser.configure({
     props: [
       indentNodeProp.add({
